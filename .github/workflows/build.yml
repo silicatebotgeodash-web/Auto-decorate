@@ -8,11 +8,7 @@ on:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [Android64, Android32]
-    name: ${{ matrix.target }}
+    name: Android64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -22,16 +18,4 @@ jobs:
         with:
           path: auto-decorate
           combine: true
-          target: ${{ matrix.target }}
-
-  package:
-    name: Gabungkan
-    runs-on: ubuntu-latest
-    needs: [build]
-    steps:
-      - uses: geode-sdk/build-geode-mod/combine@main
-        id: build
-      - uses: actions/upload-artifact@v7
-        with:
-          name: AutoDecorate
-          path: ${{ steps.build.outputs.build-output }}
+          target: Android64
